@@ -1,0 +1,13 @@
+@import '../../styles.css';
+
+.search-bar {
+  display: flex;
+  height: fit-content;
+  gap: 0.75rem;
+  width: 62%;
+  align-self: flex-end;
+  button,
+  input {
+    font-size: 0.875em;
+  }
+}
