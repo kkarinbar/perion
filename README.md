@@ -94,6 +94,34 @@ In development with Docker Compose, this is set to:
 VITE_API_URL=http://localhost:3000
 
 You can customize it in .env or docker-compose.yml.
+Running the Application Locally
+
+This project has client (React) and server (proxy for Reddit API) parts. You can run them both locally without Docker.
+
+1. Server (Proxy for Reddit API)
+
+Navigate to the server folder, install dependencies, and start the server:
+
+cd server
+npm install
+npm run dev
+
+By default, the server will run on http://localhost:3000.
+It handles all API requests to Reddit, bypassing CORS restrictions.
+
+2 Client (React App)
+
+Open a new terminal, go to the client folder, install dependencies, and start the development server:
+
+cd client
+npm install
+npm run dev
+
+By default, Vite will serve the client on http://localhost:5173.
+
+Make sure the .env file in client/ points to the local server:
+
+VITE_API_URL=http://localhost:3000
 
 Additional Notes 📝
 
