@@ -1,8 +1,8 @@
 .error-box {
-  width: 100%;
+  width: 20vw;
   padding: 2rem;
   margin: 1.5rem auto;
-  max-width: 450px;
+  max-width: 25%;
   border-radius: 12px;
   background: var(--error-bg, #fff4f4);
   color: var(--error-text, #8b0000);
@@ -14,6 +14,7 @@
   align-items: center;
   flex-direction: column;
 }
+
 
 .error-icon {
   font-size: 2.5rem;
@@ -30,6 +31,7 @@
   font-size: 1rem;
   margin-bottom: 1rem;
   opacity: 0.9;
+  word-break: break-word;
 }
 
 .error-retry {
@@ -44,6 +46,31 @@
 
 .error-retry:hover {
   background: #c9302c;
+}
+
+@media (max-width: 480px) {
+  .error-box {
+    padding: 1.4rem;
+    margin: 1rem;
+    max-width: 95%;
+  }
+
+  .error-icon {
+    font-size: 2rem;
+  }
+
+  .error-title {
+    font-size: 1.2rem;
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+  }
+
+  .error-retry {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
 }
 
 @keyframes fadeIn {
