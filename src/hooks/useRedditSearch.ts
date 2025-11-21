@@ -28,12 +28,22 @@ export type RedditPage = {
 };
 
 export const useRedditSearch = (query: string, sort: string) => {
-  const fetchReddit = async ({ pageParam = '' }) => {
-    const url = `${API_URL}/api/search.json?q=${encodeURIComponent(query)}&sort=${sort}&after=${pageParam}`;
-    const res = await fetch(url);
+  const fetchReddit = async ({
+    pageParam = '',
+    signal,
+  }: {
+    pageParam?: string;
+    signal: AbortSignal;
+  }) => {
+    const url = `${API_URL}/api/search.json?q=${encodeURIComponent(
+      query
+    )}&sort=${sort}&after=${pageParam}`;
+
+    const res = await fetch(url, { signal });
     if (!res.ok) throw new Error('Failed to fetch Reddit');
 
     const json: RedditApiResponse = await res.json();
+
     const posts: RedditPost[] = json.data.children.map((c) => ({
       id: c.data.id,
       author: c.data.author,
@@ -50,7 +60,8 @@ export const useRedditSearch = (query: string, sort: string) => {
 
   return useInfiniteQuery({
     queryKey: ['reddit', query, sort] as const,
-    queryFn: fetchReddit,
+    queryFn: ({ pageParam, signal }) =>
+      fetchReddit({ pageParam, signal }),
     getNextPageParam: (lastPage) => lastPage.after ?? undefined,
     enabled: Boolean(query),
     initialPageParam: '',
